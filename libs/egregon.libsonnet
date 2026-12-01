@@ -42,6 +42,8 @@ local k8s = import 'k8s.libsonnet';
         resources: { requests: { storage: storage } },
         [if storage_class_name != null then 'storageClassName']: storage_class_name,
       },
+      // The Sandbox owns the network policy; the Agent carries the same legacy value until the final schema.
+      network_policy: {},
     },
   },
 
