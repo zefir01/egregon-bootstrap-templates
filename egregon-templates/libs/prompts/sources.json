@@ -1,0 +1,15 @@
+{
+  "compaction-summary": {
+    "file": "compaction-summary.md",
+    "source_repository": "zefir01/ai-platform",
+    "source_revision": "4ce6cbe53a63056f4a385a74728a86e21ebcfe97",
+    "source_file": "services/runtime/oh_agent/condenser.py",
+    "source_symbol": "SUMMARY_PROMPT",
+    "extraction": "Python string literal value via ast.literal_eval; no text adaptation",
+    "sha256": "c47f7482dccbce7bec2783df46c0c765afc2911414ec85026817e758ba04a141",
+    "placeholders": [
+      "{budget}",
+      "{transcript}"
+    ]
+  }
+}

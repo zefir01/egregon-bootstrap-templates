@@ -1,0 +1,1390 @@
+[
+   {
+      "apiVersion": "egregon.ai/v1alpha1",
+      "kind": "Template",
+      "metadata": {
+         "annotations": {
+            "egregon.ai/display-name": "Cloud Auth — Envoy AWS SigV4 adapter"
+         },
+         "name": "envoy-aws-sigv4",
+         "namespace": "development"
+      },
+      "spec": {
+         "parameters_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+               "directory": {
+                  "additionalProperties": false,
+                  "properties": {
+                     "jsonnet": {
+                        "additionalProperties": false,
+                        "properties": {
+                           "tlas": {
+                              "allOf": [
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credentials_secret"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "name"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "namespace"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "region"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "replicas"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "service"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "unsigned_payload"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_host"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_port"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 }
+                              ],
+                              "items": {
+                                 "oneOf": [
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credentials_secret"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "name"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "namespace"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "region"
+                                          },
+                                          "value": {
+                                             "pattern": "^[a-z0-9-]{1,32}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "replicas"
+                                          },
+                                          "value": {
+                                             "pattern": "^[0-9]{1,2}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "service"
+                                          },
+                                          "value": {
+                                             "pattern": "^[a-z0-9-]{1,64}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "unsigned_payload"
+                                          },
+                                          "value": {
+                                             "enum": [
+                                                "true",
+                                                "false"
+                                             ],
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_host"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_port"
+                                          },
+                                          "value": {
+                                             "pattern": "^[1-9][0-9]{0,4}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    }
+                                 ]
+                              },
+                              "maxItems": 9,
+                              "minItems": 6,
+                              "type": "array"
+                           }
+                        },
+                        "required": [
+                           "tlas"
+                        ],
+                        "type": "object"
+                     }
+                  },
+                  "required": [
+                     "jsonnet"
+                  ],
+                  "type": "object"
+               }
+            },
+            "required": [
+               "directory"
+            ],
+            "type": "object"
+         },
+         "source": {
+            "directory": {
+               "include": "main.jsonnet"
+            },
+            "path": "envoy-aws-sigv4",
+            "repoURL": "https://github.com/zefir01/egregon-bootstrap-templates.git",
+            "targetRevision": "9fefc0b0ace56966a6d4558382b7cc5857fa4aa2"
+         }
+      }
+   },
+   {
+      "apiVersion": "egregon.ai/v1alpha1",
+      "kind": "Template",
+      "metadata": {
+         "annotations": {
+            "egregon.ai/display-name": "Cloud Auth — Envoy Bearer credential adapter"
+         },
+         "name": "envoy-bearer",
+         "namespace": "development"
+      },
+      "spec": {
+         "parameters_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+               "directory": {
+                  "additionalProperties": false,
+                  "properties": {
+                     "jsonnet": {
+                        "additionalProperties": false,
+                        "properties": {
+                           "tlas": {
+                              "allOf": [
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "ca_key"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "ca_secret"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credential_header"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credential_key"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credentials_secret"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "external_egress"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "name"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "namespace"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "replicas"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "route_timeout"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "stream_idle_timeout"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_host"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_port"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "websocket_upgrade"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 }
+                              ],
+                              "items": {
+                                 "oneOf": [
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "ca_key"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[-._a-zA-Z0-9]+$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "ca_secret"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credential_header"
+                                          },
+                                          "value": {
+                                             "maxLength": 64,
+                                             "minLength": 1,
+                                             "pattern": "^[A-Za-z0-9][-A-Za-z0-9]*$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credential_key"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[-._a-zA-Z0-9]+$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credentials_secret"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "external_egress"
+                                          },
+                                          "value": {
+                                             "enum": [
+                                                "upstream",
+                                                "none"
+                                             ],
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "name"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "namespace"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "replicas"
+                                          },
+                                          "value": {
+                                             "pattern": "^[0-9]{1,2}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "route_timeout"
+                                          },
+                                          "value": {
+                                             "pattern": "^[0-9]{1,6}(\\.[0-9]{1,3})?s$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "stream_idle_timeout"
+                                          },
+                                          "value": {
+                                             "pattern": "^[0-9]{1,6}(\\.[0-9]{1,3})?s$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_host"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_port"
+                                          },
+                                          "value": {
+                                             "pattern": "^[1-9][0-9]{0,4}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "websocket_upgrade"
+                                          },
+                                          "value": {
+                                             "enum": [
+                                                "true",
+                                                "false"
+                                             ],
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    }
+                                 ]
+                              },
+                              "maxItems": 14,
+                              "minItems": 4,
+                              "type": "array"
+                           }
+                        },
+                        "required": [
+                           "tlas"
+                        ],
+                        "type": "object"
+                     }
+                  },
+                  "required": [
+                     "jsonnet"
+                  ],
+                  "type": "object"
+               }
+            },
+            "required": [
+               "directory"
+            ],
+            "type": "object"
+         },
+         "source": {
+            "directory": {
+               "include": "main.jsonnet"
+            },
+            "path": "envoy-bearer",
+            "repoURL": "https://github.com/zefir01/egregon-bootstrap-templates.git",
+            "targetRevision": "9fefc0b0ace56966a6d4558382b7cc5857fa4aa2"
+         }
+      }
+   },
+   {
+      "apiVersion": "egregon.ai/v1alpha1",
+      "kind": "Template",
+      "metadata": {
+         "annotations": {
+            "egregon.ai/display-name": "Cloud Auth — SSH adapter to one fixed upstream"
+         },
+         "name": "sshpiper-fixed-upstream",
+         "namespace": "development"
+      },
+      "spec": {
+         "parameters_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "additionalProperties": false,
+            "properties": {
+               "directory": {
+                  "additionalProperties": false,
+                  "properties": {
+                     "jsonnet": {
+                        "additionalProperties": false,
+                        "properties": {
+                           "tlas": {
+                              "allOf": [
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credential"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "credential_key"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "frontend_key_secret"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "known_hosts_configmap"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "name"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "namespace"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "replicas"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_host"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_port"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 0
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_secret"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 },
+                                 {
+                                    "contains": {
+                                       "properties": {
+                                          "name": {
+                                             "const": "upstream_user"
+                                          }
+                                       },
+                                       "required": [
+                                          "name"
+                                       ]
+                                    },
+                                    "maxContains": 1,
+                                    "minContains": 1
+                                 }
+                              ],
+                              "items": {
+                                 "oneOf": [
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credential"
+                                          },
+                                          "value": {
+                                             "enum": [
+                                                "password",
+                                                "private_key"
+                                             ],
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "credential_key"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[-._a-zA-Z0-9]+$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "frontend_key_secret"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "known_hosts_configmap"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "name"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "namespace"
+                                          },
+                                          "value": {
+                                             "maxLength": 63,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "replicas"
+                                          },
+                                          "value": {
+                                             "pattern": "^[0-9]{1,2}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_host"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_port"
+                                          },
+                                          "value": {
+                                             "pattern": "^[1-9][0-9]{0,4}$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_secret"
+                                          },
+                                          "value": {
+                                             "maxLength": 253,
+                                             "minLength": 1,
+                                             "pattern": "^[a-z0-9]([-a-z0-9.]*[a-z0-9])?$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    },
+                                    {
+                                       "additionalProperties": false,
+                                       "properties": {
+                                          "code": {
+                                             "const": false
+                                          },
+                                          "name": {
+                                             "const": "upstream_user"
+                                          },
+                                          "value": {
+                                             "maxLength": 32,
+                                             "minLength": 1,
+                                             "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+                                             "type": "string"
+                                          }
+                                       },
+                                       "required": [
+                                          "name",
+                                          "value"
+                                       ],
+                                       "type": "object"
+                                    }
+                                 ]
+                              },
+                              "maxItems": 11,
+                              "minItems": 6,
+                              "type": "array"
+                           }
+                        },
+                        "required": [
+                           "tlas"
+                        ],
+                        "type": "object"
+                     }
+                  },
+                  "required": [
+                     "jsonnet"
+                  ],
+                  "type": "object"
+               }
+            },
+            "required": [
+               "directory"
+            ],
+            "type": "object"
+         },
+         "source": {
+            "directory": {
+               "include": "main.jsonnet"
+            },
+            "path": "sshpiper-fixed-upstream",
+            "repoURL": "https://github.com/zefir01/egregon-bootstrap-templates.git",
+            "targetRevision": "9fefc0b0ace56966a6d4558382b7cc5857fa4aa2"
+         }
+      }
+   }
+]

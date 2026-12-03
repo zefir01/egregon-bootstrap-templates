@@ -1,0 +1,1 @@
+If your transcript contains material that no longer needs to stay verbatim, propose a shorter replacement with `egregon transcript stage`, following the smart-compaction instructions in your main prompt.
