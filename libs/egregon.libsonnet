@@ -110,7 +110,9 @@ local k8s = import 'k8s.libsonnet';
   },
 
   // The kcp rights of the ServiceAccount the operator creates for the McpController `name`, which are the ones an SDK
-  // controller needs (mcps, their status, events, its McpController and leases), and `get` of the named Secrets.
+  // controller needs (mcps, their status, events, its McpController and leases), and `get` of the named Secrets. The SDK
+  // watches its McpController with the field selector metadata.name=<name>, which kcp authorizes for `list` and `watch`
+  // restricted by resourceNames.
   mcpControllerRights(name, namespace, secret_names, wave=-2)::
     local subject = { kind: 'ServiceAccount', name: 'mcp-controller-' + name, namespace: namespace };
     local clusterName = 'mcp-controller-sdk-' + namespace + '-' + name;
@@ -125,7 +127,7 @@ local k8s = import 'k8s.libsonnet';
       ])),
       annotated(k8s.clusterRoleBinding(clusterName, clusterName, subject.name, namespace)),
       annotated(k8s.role(sdk, [
-        { apiGroups: ['egregon.ai'], resources: ['mcpcontrollers'], verbs: ['get'], resourceNames: [name] },
+        { apiGroups: ['egregon.ai'], resources: ['mcpcontrollers'], verbs: ['get', 'list', 'watch'], resourceNames: [name] },
         { apiGroups: ['coordination.k8s.io'], resources: ['leases'], verbs: ['get', 'create', 'update'] },
       ], namespace=namespace)),
       annotated(k8s.roleBinding(sdk, sdk, subject.name, namespace=namespace)) { subjects: [subject] },
