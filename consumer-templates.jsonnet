@@ -17,6 +17,7 @@ local image = { type: 'string', minLength: 1, maxLength: 253, pattern: '^[^\\s@]
 local databaseName = { type: 'string', minLength: 1, maxLength: 128 };
 local connectTimeout = { type: 'string', pattern: '^[1-9][0-9]{0,3}(s|m)$' };
 local authMode = { type: 'string', enum: ['password', 'azure-access-token'] };
+local mysqlAuthMode = { type: 'string', enum: ['password', 'aws-rds-iam'] };
 local principal = { type: 'string', minLength: 1, maxLength: 256 };
 local seedHosts = { type: 'string', minLength: 1, maxLength: 1024, pattern: '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?:[1-9][0-9]{0,4}(,[a-z0-9]([a-z0-9.-]*[a-z0-9])?:[1-9][0-9]{0,4})*$' };
 local imageReference = { type: 'string', minLength: 1, maxLength: 512, pattern: '^[^\\s]+$' };
@@ -98,7 +99,7 @@ function(revision, namespace=null)
       auth_mode: authMode,
       access_token_user: principal,
     }),
-    declare('db-mysql-mcp', 'Cloud Auth — MCP for one MySQL database', ['ca_configmap', 'tls_server_name', 'connect_timeout', 'replicas'], {
+    declare('db-mysql-mcp', 'Cloud Auth — MCP for one MySQL database', ['ca_configmap', 'tls_server_name', 'connect_timeout', 'replicas', 'auth_mode'], {
       name: label,
       namespace: label,
       image: image,
@@ -110,6 +111,7 @@ function(revision, namespace=null)
       tls_server_name: hostname,
       connect_timeout: connectTimeout,
       replicas: replicas,
+      auth_mode: mysqlAuthMode,
     }),
     declare('db-sqlserver-mcp', 'Cloud Auth — MCP for one SQL Server database', ['ca_configmap', 'tls_server_name', 'connect_timeout', 'replicas', 'auth_mode'], {
       name: label,
