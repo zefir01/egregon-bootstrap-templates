@@ -39,6 +39,13 @@ function(revision, namespace=null)
       unsigned_payload: bool,
       replicas: replicas,
     }),
+    declare('envoy-aws-sigv4-multi', 'Cloud Auth — multiple AWS APIs through one Envoy adapter', ['replicas'], {
+      name: label,
+      namespace: label,
+      credentials_secret: secretName,
+      services: { type: 'string', minLength: 2, description: 'JSON array of fixed endpoints: name, port, service, region, upstream_host. One published port per endpoint; no URL path rewriting.' },
+      replicas: replicas,
+    }),
     declare('envoy-bearer', 'Cloud Auth — Envoy Bearer credential adapter', [
       'upstream_port', 'replicas', 'credential_key', 'credential_header', 'ca_secret', 'ca_key',
       'route_timeout', 'stream_idle_timeout', 'websocket_upgrade', 'external_egress',

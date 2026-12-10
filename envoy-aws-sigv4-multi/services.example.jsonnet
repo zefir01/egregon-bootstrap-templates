@@ -1,0 +1,28 @@
+// Commercial AWS endpoints checked against the AWS CLI 2.27.3 service metadata.
+function(region='us-west-2')
+[
+  { name: "sts", cli_service: "sts", config_key: "sts", port: 8000, service: "sts", region: region, upstream_host: "sts." + region + ".amazonaws.com" },
+  { name: "iam", cli_service: "iam", config_key: "iam", port: 8001, service: "iam", region: "us-east-1", upstream_host: "iam.amazonaws.com" },
+  { name: "ec2", cli_service: "ec2", config_key: "ec2", port: 8002, service: "ec2", region: region, upstream_host: "ec2." + region + ".amazonaws.com" },
+  { name: "eks", cli_service: "eks", config_key: "eks", port: 8003, service: "eks", region: region, upstream_host: "eks." + region + ".amazonaws.com" },
+  { name: "ecr", cli_service: "ecr", config_key: "ecr", port: 8004, service: "ecr", region: region, upstream_host: "api.ecr." + region + ".amazonaws.com" },
+  { name: "s3", cli_service: "s3", config_key: "s3", port: 8005, service: "s3", region: region, upstream_host: "s3." + region + ".amazonaws.com" },
+  { name: "elbv2", cli_service: "elbv2", config_key: "elastic_load_balancing_v2", port: 8006, service: "elasticloadbalancing", region: region, upstream_host: "elasticloadbalancing." + region + ".amazonaws.com" },
+  { name: "autoscaling", cli_service: "autoscaling", config_key: "auto_scaling", port: 8007, service: "autoscaling", region: region, upstream_host: "autoscaling." + region + ".amazonaws.com" },
+  { name: "cloudformation", cli_service: "cloudformation", config_key: "cloudformation", port: 8008, service: "cloudformation", region: region, upstream_host: "cloudformation." + region + ".amazonaws.com" },
+  { name: "cloudwatch", cli_service: "cloudwatch", config_key: "cloudwatch", port: 8009, service: "monitoring", region: region, upstream_host: "monitoring." + region + ".amazonaws.com" },
+  { name: "logs", cli_service: "logs", config_key: "cloudwatch_logs", port: 8010, service: "logs", region: region, upstream_host: "logs." + region + ".amazonaws.com" },
+  { name: "route53", cli_service: "route53", config_key: "route_53", port: 8011, service: "route53", region: "us-east-1", upstream_host: "route53.amazonaws.com" },
+  { name: "acm", cli_service: "acm", config_key: "acm", port: 8012, service: "acm", region: region, upstream_host: "acm." + region + ".amazonaws.com" },
+  { name: "kms", cli_service: "kms", config_key: "kms", port: 8013, service: "kms", region: region, upstream_host: "kms." + region + ".amazonaws.com" },
+  { name: "secretsmanager", cli_service: "secretsmanager", config_key: "secrets_manager", port: 8014, service: "secretsmanager", region: region, upstream_host: "secretsmanager." + region + ".amazonaws.com" },
+  { name: "ssm", cli_service: "ssm", config_key: "ssm", port: 8015, service: "ssm", region: region, upstream_host: "ssm." + region + ".amazonaws.com" },
+  { name: "rds", cli_service: "rds", config_key: "rds", port: 8016, service: "rds", region: region, upstream_host: "rds." + region + ".amazonaws.com" },
+  { name: "elasticache", cli_service: "elasticache", config_key: "elasticache", port: 8017, service: "elasticache", region: region, upstream_host: "elasticache." + region + ".amazonaws.com" },
+  { name: "efs", cli_service: "efs", config_key: "efs", port: 8018, service: "elasticfilesystem", region: region, upstream_host: "elasticfilesystem." + region + ".amazonaws.com" },
+  { name: "service-quotas", cli_service: "service-quotas", config_key: "service_quotas", port: 8019, service: "servicequotas", region: region, upstream_host: "servicequotas." + region + ".amazonaws.com" },
+  { name: "sqs", cli_service: "sqs", config_key: "sqs", port: 8020, service: "sqs", region: region, upstream_host: "sqs." + region + ".amazonaws.com" },
+  { name: "sns", cli_service: "sns", config_key: "sns", port: 8021, service: "sns", region: region, upstream_host: "sns." + region + ".amazonaws.com" },
+  { name: "cloudtrail", cli_service: "cloudtrail", config_key: "cloudtrail", port: 8022, service: "cloudtrail", region: region, upstream_host: "cloudtrail." + region + ".amazonaws.com" },
+  { name: "wafv2", cli_service: "wafv2", config_key: "wafv2", port: 8023, service: "wafv2", region: region, upstream_host: "wafv2." + region + ".amazonaws.com" },
+]
