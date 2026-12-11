@@ -34,6 +34,7 @@ function(
   stream_idle_timeout='',
   websocket_upgrade='false',
   external_egress='upstream',
+  strip_path_prefix='',
 )
   local upstreamPort = std.parseInt(upstream_port);
   local customCa = ca_secret != '';
@@ -54,6 +55,9 @@ function(
   local secrets = [{ name: 'cloud_authorization', generic_secret: { secret: { environment_variable: credentialVariable } } }];
   local options = {
     route_timeout: route_timeout,
+    // For SDKs that add a fixed API prefix, e.g. GitHub Terraform's /api/v3/.
+    // Only matching requests are forwarded; authentication and upstream stay fixed.
+    strip_path_prefix: strip_path_prefix,
     websocket_upgrade: websocket_upgrade == 'true',
     [if stream_idle_timeout != '' then 'stream_idle_timeout']: stream_idle_timeout,
     [if customCa then 'ca_file']: upstreamCaDir + '/' + upstreamCaFile,

@@ -29,6 +29,7 @@ local healthPort = 8081;
     stream_idle_timeout: null,
     websocket_upgrade: false,
     ca_file: '/etc/ssl/certs/ca-certificates.crt',
+    strip_path_prefix: '',
   } + options; {
     static_resources: {
       [if std.length(secrets) > 0 then 'secrets']: secrets,
@@ -46,8 +47,12 @@ local healthPort = 8081;
                 name: opt.cluster_name,
                 domains: ['*'],
                 routes: [{
-                  match: { prefix: '/' },
-                  route: { cluster: opt.cluster_name, timeout: opt.route_timeout } + (if rewrite_host then { host_rewrite_literal: upstream_host } else {}),
+                  match: { prefix: if opt.strip_path_prefix == '' then '/' else opt.strip_path_prefix },
+                  route: {
+                    cluster: opt.cluster_name,
+                    timeout: opt.route_timeout,
+                    [if opt.strip_path_prefix != '' then 'prefix_rewrite']: '/',
+                  } + (if rewrite_host then { host_rewrite_literal: upstream_host } else {}),
                 }],
               }] },
               http_filters: http_filters + [router],

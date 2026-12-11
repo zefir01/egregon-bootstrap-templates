@@ -48,7 +48,7 @@ function(revision, namespace=null)
     }),
     declare('envoy-bearer', 'Cloud Auth — Envoy Bearer credential adapter', [
       'upstream_port', 'replicas', 'credential_key', 'credential_header', 'ca_secret', 'ca_key',
-      'route_timeout', 'stream_idle_timeout', 'websocket_upgrade', 'external_egress',
+      'route_timeout', 'stream_idle_timeout', 'websocket_upgrade', 'external_egress', 'strip_path_prefix',
     ], {
       name: label,
       namespace: label,
@@ -64,6 +64,7 @@ function(revision, namespace=null)
       stream_idle_timeout: duration,
       websocket_upgrade: bool,
       external_egress: { type: 'string', enum: ['upstream', 'none'] },
+      strip_path_prefix: { type: 'string', minLength: 1, maxLength: 256, pattern: '^/([A-Za-z0-9._~-]+/)*$', description: 'Optional fixed incoming API prefix, ending with /, replaced by /. Requests outside this prefix are not forwarded.' },
     }),
     declare('mongodb-mcp', 'Cloud DB — MongoDB MCP', ['auth_source', 'replica_set', 'ca_configmap', 'server_selection_timeout', 'override_secrets', 'replicas'], {
       name: label,
